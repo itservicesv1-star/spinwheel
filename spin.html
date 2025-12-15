@@ -1,0 +1,179 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spin & Win</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* LOGO */
+.logo {
+  margin-top: 20px;
+}
+.logo img {
+  max-width: 220px;
+}
+
+/* WHEEL */
+.wheel-container {
+  margin-top: 30px;
+  position: relative;
+}
+
+#wheel {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 8px solid #ffd700;
+  position: relative;
+  background: conic-gradient(
+    #f44336 0deg 51deg,
+    #4caf50 51deg 102deg,
+    #ff9800 102deg 153deg,
+    #03a9f4 153deg 204deg,
+    #9c27b0 204deg 255deg,
+    #ffc107 255deg 306deg,
+    #607d8b 306deg 360deg
+  );
+  transition: transform 4s ease-out;
+}
+
+/* POINTER */
+.pointer {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 20px solid red;
+}
+
+/* LABELS */
+.label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 0%;
+  font-weight: bold;
+  font-size: 14px;
+  color: #fff;
+}
+
+.l1 { transform: rotate(25deg) translate(110px); }
+.l2 { transform: rotate(75deg) translate(110px); }
+.l3 { transform: rotate(125deg) translate(110px); }
+.l4 { transform: rotate(175deg) translate(110px); }
+.l5 { transform: rotate(225deg) translate(110px); }
+.l6 { transform: rotate(275deg) translate(110px); }
+.l7 { transform: rotate(325deg) translate(110px); }
+
+/* BUTTON */
+button {
+  margin-top: 25px;
+  padding: 14px 35px;
+  font-size: 18px;
+  font-weight: bold;
+  background: #25d366;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGO -->
+<div class="logo">
+  <img src="logo.png" alt="Company Logo">
+</div>
+
+<!-- WHEEL -->
+<div class="wheel-container">
+  <div class="pointer"></div>
+
+  <div id="wheel">
+    <span class="label l1">0%</span>
+    <span class="label l2">5%</span>
+    <span class="label l3">7%</span>
+    <span class="label l4">15%</span>
+    <span class="label l5">25%</span>
+    <span class="label l6">50%</span>
+    <span class="label l7">100%</span>
+  </div>
+</div>
+
+<button id="spinBtn">SPIN NOW</button>
+
+<script>
+/* PROBABILITY LOGIC */
+const rewards = [
+  { value: "7%", weight: 90 },
+  { value: "0%", weight: 2 },
+  { value: "5%", weight: 2 },
+  { value: "15%", weight: 2 },
+  { value: "25%", weight: 1.5 },
+  { value: "50%", weight: 1 },
+  { value: "100%", weight: 0.5 }
+];
+
+/* STOP ANGLES */
+const angles = {
+  "0%": 25,
+  "5%": 75,
+  "7%": 125,
+  "15%": 175,
+  "25%": 225,
+  "50%": 275,
+  "100%": 325
+};
+
+function getResult() {
+  let rand = Math.random() * 100;
+  let sum = 0;
+  for (let r of rewards) {
+    sum += r.weight;
+    if (rand <= sum) return r.value;
+  }
+}
+
+const wheel = document.getElementById("wheel");
+const btn = document.getElementById("spinBtn");
+
+btn.onclick = () => {
+  btn.disabled = true;
+
+  const result = getResult();
+  const rotateTo = 360 * 5 + angles[result];
+  wheel.style.transform = `rotate(${rotateTo}deg)`;
+
+  setTimeout(() => {
+    if (result === "0%") {
+      alert("Oops! Better luck next time 😔");
+    } else {
+      alert(`Congratulations 🎉 You won ${result} Bonus!`);
+    }
+
+    window.location.href = "https://wa.me/919994868823";
+  }, 4200);
+};
+</script>
+
+</body>
+</html>
